@@ -1,0 +1,94 @@
+# AUTO-GENERATED from Level-0 template. Do not edit manually.
+
+# AGENTS.md
+
+## Repository
+- Name: AgentOrchestrator-Test
+- Owner: NickF93
+- Date: 2026-05-16
+- Control plane reference: 2234505
+
+## Authority Map
+- Workflow authority: AGENTS.md (this file)
+- Software constraints: ARCHITECTURE.md
+- Execution tracking source: plan/PLAN-index.yaml
+- Generated views: PLAN.md, PLAN.dot (non-authoritative)
+- Repo topology reference: REPO_MAP.md
+
+## Canonical Source Rule
+Each concern must have one canonical authority. Do not duplicate normative
+content across authorities.
+
+Priority order:
+1. Explicit human instructions
+2. AGENTS.md for workflow behavior
+3. ARCHITECTURE.md for software constraints
+4. plan/PLAN-index.yaml for active execution tracking
+5. Code/tests/config as implementation evidence
+6. Generated plan views for readability only
+
+## Workflow Rules
+- Orchestrator is single writer for the split plan rooted at plan/PLAN-index.yaml.
+- Worker agents propose changes and produce evidence.
+- Before modifying any non-generated file, create or update the owning
+  plan/PLAN-current.yaml item first. The item MUST already declare its `commit_group`.
+- Commit-group boundaries are declared in the split plan before implementation and
+  MUST NOT be invented ad hoc during commit creation.
+- Execution is dependency-driven, not globally sequential.
+- Parallel work is allowed when scope and boundaries do not conflict.
+- **Hard rule:** NO signatures, trailers, comments, PR text, or other traces attributable to generative AI or code generation are allowed in code, commits, PRs, reviews, or comments.
+- **Mandatory commit rule**: every `commit_group` MUST be committed to git
+  immediately upon completion. Do NOT proceed to the next commit_group
+  without committing the current one. This is a hard gate.
+
+## Shared Asset Consumption
+
+- Default shared-asset resolution mode is `workspace`.
+- Shared prompts, skills, profiles, protocols, and the asset registry are
+  resolved from `CONTROL_PLANE_ROOT` provided by the workspace runtime files.
+- Layer-2 copies of shared assets are never authoritative.
+- Optional vendored mode is allowed only through explicit materialization into
+  `.agent-os/vendor/`; vendored assets are read-only snapshots with provenance.
+
+## Skills
+
+Operational skills are resolved as shared assets per the rules above. When a
+skill's trigger conditions match the current task, read its `SKILL.md` and
+follow the procedure. Skills are procedural — they apply existing governance
+rules and must not override or redefine them.
+
+### Available Skills
+
+| Skill ID | Path | Triggers on |
+|----------|------|-------------|
+| `plan-checkpoint-close` | `agent-os/skills/plan-checkpoint-close/SKILL.md` | Closing a checkpoint, finalizing a commit_group, verifying closure readiness |
+| `gitflow-pr-only` | `agent-os/skills/gitflow-pr-only/SKILL.md` | Starting a branch (feature, bugfix, hotfix, release, support), synchronizing a topic branch, merging a PR, tagging a release/hotfix, performing a back-merge |
+| `repo-bootstrap` | `agent-os/skills/repo-bootstrap/SKILL.md` | Bootstrapping a new repo, scaffolding governance files, checking if a repo is already bootstrapped |
+| `plan-validate-render` | `agent-os/skills/plan-validate-render/SKILL.md` | Validating a plan, rendering plan views, checking for plan drift, interpreting validation warnings or errors, verifying generated plan artifacts are up to date |
+| `workspace-sync` | `agent-os/skills/workspace-sync/SKILL.md` | Syncing a workspace, regenerating Level-1 runtime files, checking workspace provenance drift, verifying workspace files are current |
+| `quick-fix` | `agent-os/skills/quick-fix/SKILL.md` | Scaffolding an F-type item + commit_group before a tiny fix, packaging a one-or-two-file patch under tracking-first discipline, refusing to edit on develop/main, satisfying the predeclaration rule without manual YAML drafting |
+
+## Commit Message Contract
+All commits MUST use:
+
+`<type>(<scope>): <description>`
+
+Tracked work MUST include:
+
+`Refs: <PLAN item IDs>, <commit_group ID>`
+
+Example:
+
+`Refs: D1.1.1, cg1`
+
+Body sections SHOULD be included, especially for medium or large commits. See
+control plane documentation for recommended body/footer structure.
+
+Valid examples:
+- `docs(workflow): split shared workflow into canonical files`
+- `feat(scripts): add deterministic PLAN renderer`
+- `chore(repo): move startup docs under docs/design`
+
+## Escalation
+Escalate to human when authority boundaries conflict, schema changes are needed,
+or irreversible Git automation is requested outside approved phase.

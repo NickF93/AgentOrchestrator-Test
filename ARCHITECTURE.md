@@ -1,0 +1,32 @@
+# AUTO-GENERATED from Level-0 template. Do not edit manually.
+
+# ARCHITECTURE.md
+
+## Repository Architecture
+Repository: AgentOrchestrator-Test
+Owner: NickF93
+Date: 2026-05-16
+
+## Purpose
+Define software boundaries, module ownership, interfaces, and invariants.
+
+## Boundary Table
+| Area | Owner | Responsibility | Allowed Changes |
+|---|---|---|---|
+| src/ | team | product logic | changes with tests |
+| tests/ | team | verification and regression coverage | additive and update |
+| docs/architecture/ | architect | technical constraints | explicit review |
+
+## Invariants
+- Public contracts must remain backward-compatible unless approved.
+- Boundary-crossing changes require explicit rationale.
+- Test coverage must evolve with behavioral changes.
+
+## ADR Policy
+- Store ADRs in `docs/adr/` using `ADR-0001` incremental numbering.
+- Allowed ADR states: draft, active, superseded, deprecated.
+- Every active/superseded/deprecated ADR must reference related PLAN items.
+
+## Non-Goals
+- This file does not track execution status (use plan/PLAN-index.yaml).
+- This file does not define workflow policy (use AGENTS.md).
