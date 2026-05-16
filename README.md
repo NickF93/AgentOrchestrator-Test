@@ -1,0 +1,64 @@
+# AUTO-GENERATED from Level-0 template. Do not edit manually.
+
+# AgentOrchestrator-Test
+
+## Overview
+
+This repository is governed by the Level-0 control plane.
+
+## Governance Files
+
+| File | Purpose |
+|---|---|
+| AGENTS.md | Workflow authority and operating rules |
+| ARCHITECTURE.md | Software constraints and boundaries |
+| plan/PLAN-index.yaml | Canonical plan entrypoint (source of truth) |
+| plan/PLAN-current.yaml | Active execution fragment |
+| plan/archive/PLAN-XNN.yaml | Closed milestone archive fragments |
+| PLAN.md | Human-readable plan view (generated) |
+| PLAN.dot | Graph plan view (generated) |
+| REPO_MAP.md | Codebase topology reference |
+
+## Control Plane
+
+- Source: 2234505
+- Owner: NickF93
+- Bootstrap date: 2026-05-16
+
+## Shared Assets
+
+- Default consumption mode is `workspace`: resolve shared prompts, skills,
+  profiles, protocols, and registry from `CONTROL_PLANE_ROOT`.
+- Do not manually duplicate or edit Layer-0 shared assets in this repository.
+- Optional vendored mode is available through explicit materialization into
+  `.agent-os/vendor/`. Vendored assets are snapshots for portability, not
+  authoritative sources.
+
+## Working Discipline
+
+- Track work in `plan/PLAN-current.yaml` before editing files.
+- Each git commit closes exactly one `commit_group`.
+- Tracked commits MUST include a footer of the form:
+  `Refs: <PLAN item IDs>, <commit_group ID>`
+- Repo-tracked Python commands use `AGENT_PYTHON` from `.env`; keep
+  host-specific interpreter paths only there.
+- Runtime entrypoints such as `.github/copilot-instructions.md` are thin
+  pointers only; canonical governance remains in `AGENTS.md`,
+  `ARCHITECTURE.md`, and `plan/PLAN-index.yaml`.
+
+## Local Hooks
+
+This bootstrap includes both local hooks:
+
+- `.githooks/commit-msg` enforces the commit title and `Refs:` footer
+  contract and blocks AI/codegen attribution markers in commit messages.
+- `.githooks/pre-push` blocks direct pushes to `main` and `develop` and
+  rejects pushed commit messages or added lines that contain the same
+  banned AI/codegen attribution markers.
+
+Enable them with:
+
+```bash
+git config core.hooksPath .githooks
+chmod +x .githooks/commit-msg .githooks/pre-push
+```
